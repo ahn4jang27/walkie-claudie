@@ -67,6 +67,8 @@
    $env:WALKIE_ENABLE=1; claude --dangerously-load-development-channels plugin:walkie@walkie-claudie
    ```
    - 채널 기능이 아직 연구 미리보기라 개발용 플래그가 필요함. 시작할 때마다 경고 창 → Enter
+   - `Channels are not currently available` 오류: 로컬 설정·CLI 버전 문제가 아니라 Anthropic이 계정별로 채널(연구 미리보기)을 켜 주는지에 달림 → settings.json으로는 못 고침([이슈 #1](https://github.com/ahn4jang27/walkie-claudie/issues/1))
+     - 채널이 안 되면: @HenningSchroeder 포크의 [single channel mode](https://github.com/HenningSchroeder/walkie-claudie/commit/365601ac506549f98ff58b964963ba6ba12c6239) 참고. 메시지마다 `claude -p --resume`로 답하는 방식이라 폰 앱은 그대로 씀. 대신 할 일 목록(open items)·중간 보고 없음. 비공식 — 이 저장소에서 관리하지 않음
    - `WALKIE_ENABLE=1`이 없는 세션에서는 플러그인이 포트·도구를 열지 않음
    - 기존 세션의 대화를 이어 쓰려면: 그 세션을 종료한 뒤 위 명령에 `--continue`(마지막 대화) 또는 `--resume`(골라서)을 붙여 다시 실행
 3. 폰에 앱 APK 설치([Releases](../../releases) 또는 아래 '직접 빌드 / 개발')
@@ -233,6 +235,8 @@ Putting those four together, the plan became: vibe code with my mouth and ears w
    $env:WALKIE_ENABLE=1; claude --dangerously-load-development-channels plugin:walkie@walkie-claudie
    ```
    - Channels are a research preview, so this development flag is needed. A warning appears on every start → Enter
+   - `Channels are not currently available` error: this isn't a local setting or CLI version problem — it depends on whether Anthropic has enabled channels (research preview) for your account, so settings.json can't fix it ([issue #1](https://github.com/ahn4jang27/walkie-claudie/issues/1))
+     - If channels don't work: see the [single channel mode](https://github.com/HenningSchroeder/walkie-claudie/commit/365601ac506549f98ff58b964963ba6ba12c6239) in @HenningSchroeder's fork. It answers each message with `claude -p --resume`, and the phone app works as is. No open items list or progress reports, though. Unofficial — not maintained here
    - Without `WALKIE_ENABLE=1`, the plugin opens no port and no tools in that session
    - To keep an existing conversation: quit that session, then run the command above with `--continue` (latest conversation) or `--resume` (pick one)
 3. Install the app APK on the phone ([Releases](../../releases) or "Build / develop" below)
